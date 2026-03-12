@@ -1,0 +1,25 @@
+aws_region   = "ap-northeast-1"
+project_name = "rag-demo"
+environment  = "dev"
+
+# Bedrock models — use cross-region inference profile IDs.
+# For ap-northeast-1 (APAC): prefix with "apac."
+# For us-east-1 (US):        prefix with "us." or use raw model IDs
+# Qwen/Mistral/Llama only in US/EU. APAC has: Claude, Amazon Nova
+bedrock_claude_model_id  = "apac.anthropic.claude-3-5-sonnet-20241022-v2:0"
+bedrock_nova_model_id    = "apac.amazon.nova-pro-v1:0"
+embedding_model_id       = "amazon.titan-embed-text-v2:0"
+
+# Knowledge Base chunking
+kb_chunking_strategy      = "FIXED_SIZE"
+kb_chunk_max_tokens       = 512
+kb_chunk_overlap_percentage = 20
+
+# SageMaker — set to true to deploy self-hosted Mistral 7B (~$1.2/hr)
+enable_sagemaker_mistral = false
+sagemaker_instance_type  = "ml.g5.xlarge"
+
+# Google OAuth — get credentials from https://console.cloud.google.com/apis/credentials
+# Leave empty to use email/password sign-in only (no Google)
+google_client_id     = ""
+google_client_secret = ""
